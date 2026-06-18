@@ -32,7 +32,8 @@ export const Search = ({ setComments, allComments, showBackButton, comments }: P
 			
 		} else {
 			const filtered = allComments.filter((c) =>
-				c.selectedText.toLowerCase().includes(value.toLowerCase()),
+				c.selectedText.toLowerCase().includes(value.toLowerCase()) || 
+			c.comment.toLowerCase().includes(value.toLowerCase()) 
 			);
 			setComments(filtered);
 		}
@@ -76,10 +77,8 @@ export const Search = ({ setComments, allComments, showBackButton, comments }: P
 						.filter((c) =>
 							c.selectedText
 								.toLowerCase()
-								.includes(value.toLowerCase()) ||
-								c.comment
-								.toLowerCase()
 								.includes(value.toLowerCase())
+								
 						)
 						.map((c) => (
 							<div

@@ -104,7 +104,7 @@ export function registerCommands(plugin: CommentsPlugin) {
             const sel = editor.getSelection();
             if (!sel || sel.trim().length === 0) return;
 
-            const tagMatch = sel.match(/^\s*\[#comment:([0-9]+)\]/);
+            const tagMatch = sel.match(/^\s*\[comment:([0-9]+)\]/);
 
             if (tagMatch && tagMatch[1]) {
                 await plugin.deleteCommentByTagId(tagMatch[1])

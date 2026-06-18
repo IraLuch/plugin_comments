@@ -14,10 +14,11 @@ export function registerReadingMode(plugin: CommentsPlugin) {
         paragraphs.forEach(p => {
 
             // обрабатываем только элементы, содержащие тег комментария
-            if (p.textContent && p.textContent.includes("#comment:")) {
+            if (p.textContent && p.textContent.includes("comment:")) {
 
-                const tagRegex = /\[<a[^>]*>#comment<\/a>:([0-9]+)\]/g;
+               const tagRegex = /\[comment:([0-9]+)\]/g;
                 let html = p.innerHTML
+                console.log(p)
 
                 p.innerHTML = html.replace(tagRegex, '<a class="comment-tag" id="$1">^^$1</a>');
 

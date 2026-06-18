@@ -5,7 +5,7 @@ import { Menu } from 'obsidian';
 import CommentsPlugin from '../main';
 
 /**
- * Заменяет текстовые теги [#comment:id] на UI-виджеты в редакторе
+ * Заменяет текстовые теги [comment:id] на UI-виджеты в редакторе
  */
 
 class CommentTagPlugin implements PluginValue {
@@ -33,7 +33,7 @@ class CommentTagPlugin implements PluginValue {
 
     const text = view.state.doc.toString();
     
-    const regex = /\[#comment:([0-9]+)\]/g;
+    const regex = /\[comment:([0-9]+)\]/g;
     let match;
 
     while ((match = regex.exec(text)) !== null) {

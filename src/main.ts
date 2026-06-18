@@ -239,7 +239,7 @@ export default class CommentsPlugin extends Plugin {
     if (match) {
         this.tagId = `${Date.now()}`;
         this.openedFromTag = true;
-         await this.activateView(match[1] , this.tagId);
+         await this.activateView("Изображение: " + match[1]?.slice(13) , this.tagId);
          return
     }
 
@@ -251,7 +251,7 @@ export default class CommentsPlugin extends Plugin {
 
   
     if( !this.to || !this.from) return;
-    const nextLineExists = this.to.line + 1 < editor.lineCount();
+    const nextLineExists = this.to.line + 1 ;
 
     // берем текущую и следующую строку (если есть) для проверки,
     // чтобы не дублировать тег
@@ -263,7 +263,10 @@ export default class CommentsPlugin extends Plugin {
 
     // проверяем, есть ли уже тег комментария после выделенного текста.
     // если есть — используем существующую ветку комментариев.
-    const tagMatch = textAfterSelection.match(/^\s*\[#comment:([0-9]+)\]/);
+    const tagMatch = textAfterSelection.match(/^\s*\[comment:([0-9]+)\]/);
+
+    console.log(textAfterSelection)
+    console.log(tagMatch && tagMatch[1])
 
     if (tagMatch && tagMatch[1]) {
 
@@ -291,7 +294,7 @@ export default class CommentsPlugin extends Plugin {
 
     const editor = view.editor;
 
-    const tagText = `[#comment:${tagId}]`;
+    const tagText = `[comment:${tagId}]`;
 
     // вставляем тег после выделенного текста
     editor.replaceRange(` ${tagText} `, this.to);
@@ -311,7 +314,7 @@ export default class CommentsPlugin extends Plugin {
 
     let fileContent = await this.app.vault.read(file);
 
-    const tagRegExp = new RegExp(`\\[#comment:${com.tagId}\\]`, 'g');
+    const tagRegExp = new RegExp(`\\[comment:${com.tagId}\\]`, 'g');
 
     if (tagRegExp.test(fileContent)) {
 
@@ -345,7 +348,7 @@ export default class CommentsPlugin extends Plugin {
 
     const editor = (markdownView as MarkdownView).editor;
     const fullText = editor.getValue();
-    const tag = `[#comment:${comment.tagId}]`;
+    const tag = `[comment:${comment.tagId}]`;
 
     const tagPos = fullText.indexOf(tag);
     if (tagPos === -1) {
