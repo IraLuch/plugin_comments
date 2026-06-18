@@ -9,7 +9,7 @@ export function registerReadingMode(plugin: CommentsPlugin) {
     plugin.registerMarkdownPostProcessor((element, context) => {
 
         //элементы, где может находиться текст
-        const paragraphs = element.querySelectorAll("p, li, span, h1, h2, h3");
+        const paragraphs = element.querySelectorAll("p, li, span, h1, h2, h3, td, th");
 
         paragraphs.forEach(p => {
 
@@ -19,8 +19,8 @@ export function registerReadingMode(plugin: CommentsPlugin) {
                 const tagRegex = /\[<a[^>]*>#comment<\/a>:([0-9]+)\]/g;
                 let html = p.innerHTML
 
-                //замена сырого текста на тег
                 p.innerHTML = html.replace(tagRegex, '<a class="comment-tag" id="$1">^^$1</a>');
+
 
                 const elemTags = p.querySelectorAll('.comment-tag')
 

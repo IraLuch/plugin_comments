@@ -61,7 +61,7 @@ export const Search = ({ setComments, allComments, showBackButton, comments }: P
 	return (
 		<div className="search">
 			<input
-				placeholder="Введите текст для поиска блока..."
+				placeholder="Введите текст для поиска комментария..."
 				className="search__input"
 				type="text"
 				value= {value}
@@ -76,7 +76,10 @@ export const Search = ({ setComments, allComments, showBackButton, comments }: P
 						.filter((c) =>
 							c.selectedText
 								.toLowerCase()
-								.includes(value.toLowerCase()),
+								.includes(value.toLowerCase()) ||
+								c.comment
+								.toLowerCase()
+								.includes(value.toLowerCase())
 						)
 						.map((c) => (
 							<div

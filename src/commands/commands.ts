@@ -1,4 +1,4 @@
-import { Editor, Notice } from "obsidian";
+import { Editor, MarkdownView, Menu, Notice, TFile } from "obsidian";
 import CommentsPlugin from "../main";
 
 
@@ -6,6 +6,48 @@ import CommentsPlugin from "../main";
  * Регистрация интерфейсных элементов управления, контекстного меню 
   */
 export function registerCommands(plugin: CommentsPlugin) {
+
+  plugin.registerEvent(
+    plugin.app.workspace.on("file-menu", (menu, file) => {
+        const isImage = file instanceof TFile && 
+            ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(file.extension.toLowerCase());
+
+        if (isImage) {
+            menu.addItem((item) => {
+                item
+                    .setTitle('Добавить комментарий к картинке')
+                    .setIcon('message-circle-plus')
+                    .onClick(async () => {
+                        const activeView = plugin.app.workspace.getActiveViewOfType(MarkdownView);
+                        if (!activeView) return;
+
+
+                        const editor = activeView.editor;
+                        const lineCount = editor.lineCount();
+                        let targetLine = -1;
+
+                        for (let i = 0; i < lineCount; i++) {
+                            const lineText = editor.getLine(i);
+                            if (lineText.includes(file.name)) {
+                                targetLine = i;
+                                break;
+                            }
+                        }
+
+                        if (targetLine !== -1) {
+                            const lineLength = editor.getLine(targetLine).length;
+
+                            editor.setSelection(
+                                { line: targetLine, ch: 0 },
+                                { line: targetLine, ch: lineLength }
+                            );
+
+                        await plugin.addComment(editor);
+                    }});
+            });
+        }
+    })
+);
 
     // иконка на левой панели для открытия сайдбара
     plugin.addRibbonIcon('message-circle-more', 'Открыть комментарии', async () => {
@@ -26,6 +68,23 @@ export function registerCommands(plugin: CommentsPlugin) {
 
 
         }))
+
+    //сохранение позиции при клике в ячейке таблицы
+    plugin.registerDomEvent(document, "mousedown", (e) => {
+    const target = e.target as HTMLElement;
+
+    const activeView = plugin.app.workspace.getActiveViewOfType(MarkdownView);
+    if (!activeView) return;
+
+    const editor = activeView.editor;
+
+
+        plugin.from = editor.getCursor("from");
+        plugin.to = editor.getCursor("to");
+
+        
+    
+});
 
     // команда создания комментария по выделенному тексту через палитру команд (Ctrl/Cmd + P)
     plugin.addCommand({

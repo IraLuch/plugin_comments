@@ -220,16 +220,37 @@ export default class CommentsPlugin extends Plugin {
    */
   async addComment(editor: Editor) {
 
-    const sel = editor.getSelection();
-    if (!sel || sel.trim().length === 0) return;
+ this.sourceLeaf = this.app.workspace.activeLeaf;
 
-    this.sourceLeaf = this.app.workspace.activeLeaf;
-
-    this.from = editor.getCursor("from");
-    this.to = editor.getCursor("to");
+    
     this.filePath = this.app.workspace.getActiveFile()?.path || null;;
 
+    const imageRegex = /!\[\[(.*?\.(?:png|jpg|jpeg|gif|webp|svg))\]\]/;
+    
+    const cursorPos = editor.getCursor();
+    const currentLineText = editor.getLine(cursorPos.line);
+    const match = currentLineText.match(imageRegex);
 
+    this.sourceLeaf = this.app.workspace.activeLeaf;
+    this.filePath = this.app.workspace.getActiveFile()?.path || null;
+
+
+    // Если на строке картинка
+    if (match) {
+        this.tagId = `${Date.now()}`;
+        this.openedFromTag = true;
+         await this.activateView(match[1] , this.tagId);
+         return
+    }
+
+      const sel = editor.getSelection();
+      if (!sel || sel.trim().length === 0) {
+            return;
+          
+      }
+
+  
+    if( !this.to || !this.from) return;
     const nextLineExists = this.to.line + 1 < editor.lineCount();
 
     // берем текущую и следующую строку (если есть) для проверки,
@@ -252,7 +273,7 @@ export default class CommentsPlugin extends Plugin {
     }
     
     this.openedFromTag = true;
-    await this.activateView(sel, this.tagId);
+    await this.activateView(sel , this.tagId);
   }
 
 
@@ -260,6 +281,8 @@ export default class CommentsPlugin extends Plugin {
     *  Вставляет маркер комментария в текст документа
     */
   async insertTag(tagId: string) {
+
+    console.log(this.to?.line + " " + this.from?.line)
 
     if (!this.to) return;
     const view = this.sourceLeaf?.view;

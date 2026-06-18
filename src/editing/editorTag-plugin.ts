@@ -21,6 +21,8 @@ class CommentTagPlugin implements PluginValue {
     }
   }
 
+
+  
   destroy() { }
 
   /**
@@ -38,16 +40,18 @@ class CommentTagPlugin implements PluginValue {
       if (!match[0] || !match[1]) continue;
 
       const tagId = match[1]
+        const from = match.index;
 
-      const from = match.index;
-      const to = match.index + match[0].length;
+        const to = match.index + match[0].length;
+
 
       builder.add(
         from,
         to,
         Decoration.replace({
           widget: new CommentTagWidget(tagId),
-          inclusive: false
+          inclusive: false,
+          
         })
       );
     }
@@ -74,6 +78,7 @@ export class CommentTagWidget extends WidgetType {
   constructor(private tagId: string | null) {
     super();
   }
+  
 
   toDOM(view: EditorView): HTMLElement {
     const tagEl = document.createElement('a');
