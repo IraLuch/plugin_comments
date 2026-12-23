@@ -1,4 +1,4 @@
-import { Editor, MarkdownView, Menu, Notice, TFile } from "obsidian";
+import { Editor, MarkdownView, Notice, TFile } from "obsidian";
 import CommentsPlugin from "../main";
 
 

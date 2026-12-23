@@ -1,8 +1,9 @@
 import { RangeSetBuilder } from '@codemirror/state';
 import { Decoration, DecorationSet, EditorView, PluginSpec, PluginValue, ViewPlugin, ViewUpdate, WidgetType } from '@codemirror/view';
-import AddCommentPlugin from '../main';
 import { Menu } from 'obsidian';
 import CommentsPlugin from '../main';
+import {getCommentAuthor} from '../utils'
+import commentIcon from '../images/comment-icon.svg'
 
 /**
  * Заменяет текстовые теги [comment:id] на UI-виджеты в редакторе
@@ -82,7 +83,16 @@ export class CommentTagWidget extends WidgetType {
 
   toDOM(view: EditorView): HTMLElement {
     const tagEl = document.createElement('a');
-    tagEl.textContent = `^^${this.tagId}`;
+    const img = document.createElement('img')
+    img.src = commentIcon
+    img.style.width = '20px';
+    img.style.height = '20px';
+    img.style.marginRight = '3px'
+
+    const isDark = document.body.classList.contains('theme-dark');
+    img.style.filter = isDark? 'invert(1)': 'invert(0)';
+    tagEl.appendChild(img);
+    tagEl.append(getCommentAuthor()); 
 
 
     if (this.tagId) tagEl.id = this.tagId

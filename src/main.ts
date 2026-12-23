@@ -1,7 +1,6 @@
 import { Editor, EditorPosition, TFile, Notice, Plugin, WorkspaceLeaf, MarkdownView, EditorRange } from 'obsidian';
 import { commentTagPlugin } from './editing/editorTag-plugin';
 import { Comment } from './types';
-
 import { registerReadingMode } from './editing/registerReadingMode';
 import { registerCommands } from './commands/commands';
 import { ViewCommentsView, VIEW_TYPE_COMMENTS } from './views/view-comments';
@@ -154,6 +153,16 @@ export default class CommentsPlugin extends Plugin {
       }
     }
     workspace.revealLeaf(leaf);
+  }
+
+  
+  /**
+    *   Закрывает панель
+    */
+  async closeLeaf(){
+      const leaf = await this.getLeaf(VIEW_TYPE_COMMENTS);
+
+      leaf?.detach();
   }
 
 

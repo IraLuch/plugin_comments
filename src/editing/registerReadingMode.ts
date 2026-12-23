@@ -1,6 +1,9 @@
 
 import CommentsPlugin from "../main";
 
+import commentIcon from '../images/comment-icon.svg'
+import { getCommentAuthor } from "../utils";
+
 /**
  * Регистрация пост-процессора для рендеринга тегов комментариев в режиме чтения
  */
@@ -18,10 +21,26 @@ export function registerReadingMode(plugin: CommentsPlugin) {
 
                const tagRegex = /\[comment:([0-9]+)\]/g;
                 let html = p.innerHTML
-                console.log(p)
 
-                p.innerHTML = html.replace(tagRegex, '<a class="comment-tag" id="$1">^^$1</a>');
+                p.innerHTML = html.replace(tagRegex, (_, id) => {
+                    const tagEl = document.createElement('a');
+                    tagEl.className = 'comment-tag';
+                    tagEl.id = id;
 
+                    const img = document.createElement('img');
+                    img.src = commentIcon;
+                    img.style.width = '20px';
+                    img.style.height = '20px';
+                    img.style.marginRight = '3px';
+
+                    const isDark = document.body.classList.contains('theme-dark');
+                    img.style.filter = isDark ? 'invert(1)' : 'invert(0)';
+
+                    tagEl.appendChild(img);
+                    tagEl.append(getCommentAuthor());
+
+                    return tagEl.outerHTML; 
+                });
 
                 const elemTags = p.querySelectorAll('.comment-tag')
 

@@ -2,7 +2,10 @@ button {
 	cursor: pointer;
 }
 
-
+.comment__close{
+	cursor: pointer;
+	text-align: right;
+}
 
 .comments__btn-all{
 	cursor: pointer;

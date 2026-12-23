@@ -24,7 +24,8 @@ export const CommentForm = ({
 	comment,
 	plugin,
 	selectedText,
-	filePath,setReplyCom,
+	filePath,
+	setReplyCom,
 	setShowBackButton
 }: Props) => {
 	const [text, setText] = useState("");
@@ -43,7 +44,6 @@ export const CommentForm = ({
 			return;
 		}
 
-
 		// Формируем объект комментария:
 		// - либо новый комментарий
 		// - либо ответ на существующий (replyTo)
@@ -58,14 +58,20 @@ export const CommentForm = ({
 			author: getCommentAuthor(),
 			replyTo: comment ? comment.id : null,
 		};
-
+		
 		await plugin.createComment(newCom);
 		
 		
 	};
+	
+	const handleClose = async () => {
+		await plugin.closeLeaf();
+	}
 
+	
 	return (
 		<div className="comments__form">
+			<span className="comment__close" onClick={handleClose}>x</span>
 			{!comment && <h1>Добавление комментария</h1>}
 			<blockquote className="comment__blockquote">
 				{(comment && "<" + comment.comment) || selectedText}

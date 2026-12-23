@@ -1,0 +1,56 @@
+{
+  "commentsByText": {
+    "1797495389419": [
+      {
+        "id": "1797495391651",
+        "tagId": "1797495389419",
+        "selectedText": "сообщение",
+        "comment": "счясчя",
+        "filePath": "собес.md",
+        "to": null,
+        "from": null,
+        "author": "luchinaia",
+        "replyTo": null
+      }
+    ],
+    "1797498012614": [
+      {
+        "id": "1797498014086",
+        "tagId": "1797498012614",
+        "selectedText": "енения значения (`lay",
+        "comment": "аыва",
+        "filePath": "собес.md",
+        "to": null,
+        "from": null,
+        "author": "luchinaia",
+        "replyTo": null
+      }
+    ],
+    "1797923556337": [
+      {
+        "id": "1797923559137",
+        "tagId": "1797923556337",
+        "selectedText": "gfdgfdgfdg",
+        "comment": "жлдждл",
+        "filePath": "Без названия 27.md",
+        "to": null,
+        "from": null,
+        "author": "luchinaia",
+        "replyTo": null
+      }
+    ],
+    "1797923760644": [
+      {
+        "id": "1797923763052",
+        "tagId": "1797923760644",
+        "selectedText": "ggfdgfd",
+        "comment": "\\эж\\ж",
+        "filePath": "Без названия 27.md",
+        "to": null,
+        "from": null,
+        "author": "luchinaia",
+        "replyTo": null
+      }
+    ]
+  }
+}
